@@ -84,7 +84,6 @@ public class GamePanel extends JPanel implements KeyListener, Runnable {
         }
 
         drawUI(g);
-        drawKeyHints(g);
     }
 
     private void drawStartScreen(Graphics g) {
@@ -137,12 +136,24 @@ public class GamePanel extends JPanel implements KeyListener, Runnable {
         g.setFont(new Font("微软雅黑", Font.BOLD, 36));
         String pause = "游戏暂停";
         int width = g.getFontMetrics().stringWidth(pause);
-        g.drawString(pause, (GameFrame.WIDTH - width) / 2, GameFrame.HEIGHT / 2);
+        g.drawString(pause, (GameFrame.WIDTH - width) / 2, GameFrame.HEIGHT / 2 - 60);
 
+        g.setFont(new Font("微软雅黑", Font.BOLD, 22));
+        g.setColor(Color.YELLOW);
+        String scoreStr = "当前得分: " + score;
+        int scoreWidth = g.getFontMetrics().stringWidth(scoreStr);
+        g.drawString(scoreStr, (GameFrame.WIDTH - scoreWidth) / 2, GameFrame.HEIGHT / 2);
+
+        g.setColor(Color.RED);
+        String hpStr = "剩余血量: " + player.getHp();
+        int hpWidth = g.getFontMetrics().stringWidth(hpStr);
+        g.drawString(hpStr, (GameFrame.WIDTH - hpWidth) / 2, GameFrame.HEIGHT / 2 + 35);
+
+        g.setColor(Color.WHITE);
         g.setFont(new Font("微软雅黑", Font.PLAIN, 18));
         String hint = "按 P 键继续游戏";
         int hintWidth = g.getFontMetrics().stringWidth(hint);
-        g.drawString(hint, (GameFrame.WIDTH - hintWidth) / 2, GameFrame.HEIGHT / 2 + 40);
+        g.drawString(hint, (GameFrame.WIDTH - hintWidth) / 2, GameFrame.HEIGHT / 2 + 85);
     }
 
     private void drawUI(Graphics g) {
